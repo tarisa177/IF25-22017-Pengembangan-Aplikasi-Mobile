@@ -33,7 +33,7 @@ fun main() {
 
     cetakRentangGanjil(10)
 }
-
 // Output yang diharapkan:
 // Skor lulus (>= 70): [100, 90, 85, 72]
 // 1 3 5 7 9
+// hasil
