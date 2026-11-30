@@ -13,17 +13,18 @@ import kotlinx.coroutines.*
 suspend fun checkOrderStatus(orderId: String): String {
     // TODO 1: Simulasikan network delay 2000ms dengan delay()
     // TODO 2: Kembalikan String "Order $orderId: SHIPPED"
-    TODO("Lengkapi checkOrderStatus")
+    delay(2000)
+    return "Order $orderId: SHIPPED"
 }
 
 fun main() = runBlocking {
     // TODO 3: Panggil checkOrderStatus("A100") dari dalam coroutine ini
     //         (runBlocking sendiri adalah CoroutineScope, jadi bisa langsung
+    println("Menunggu status pesanan...")
     //         memanggil suspend fun di sini).
     // TODO 4: Sebelum menunggu hasilnya, cetak dulu "Menunggu status pesanan..."
     //         supaya terlihat bahwa program tetap berjalan (tidak blocking thread).
+    val status = checkOrderStatus("A100")
+    println(status)
 
-    println("Menunggu status pesanan...")
-
-    // Kode kamu di sini...
 }
