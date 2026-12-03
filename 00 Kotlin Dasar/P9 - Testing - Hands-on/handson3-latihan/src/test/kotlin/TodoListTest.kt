@@ -1,16 +1,13 @@
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
-import org.junit.jupiter.api.Assertions.fail
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
 
-// Hands-on 3: Test Lifecycle & Setup dengan @BeforeEach
-// Tugas: Lengkapi setUp() supaya setiap test mendapat TodoList yang BARU dan
-// KOSONG (tidak saling memengaruhi satu sama lain), lalu lengkapi ketiga test.
-//
-// CATATAN: file ini SENGAJA membuat semua test gagal (merah) sampai kamu
-// melengkapi seluruh TODO -- itu normal untuk latihan ini!
+// Hands-on 3: Test Lifecycle & Setup (@BeforeEach)
+// Tugas: Gunakan @BeforeEach untuk menyiapkan fixture sebelum setiap test,
+// lalu verifikasi behavior TodoList (add, remove, size, isEmpty).
 
 class TodoListTest {
 
@@ -18,35 +15,31 @@ class TodoListTest {
 
     @BeforeEach
     fun setUp() {
-        // TODO: inisialisasi todoList dengan TodoList() yang baru.
-        // Method ini dijalankan ULANG sebelum SETIAP @Test, jadi setiap test
-        // selalu mulai dari kondisi kosong yang sama.
+        todoList = TodoList()
     }
 
     @Test
-    @DisplayName("TodoList baru harus kosong")
-    fun testNewListIsEmpty() {
-        // TODO: assertTrue(todoList.isEmpty())
-
-        fail("TODO: lengkapi testNewListIsEmpty()")
+    @DisplayName("TodoList yang baru dibuat harus kosong")
+    fun testInitialState() {
+        assertTrue(todoList.isEmpty())
+        assertEquals(0, todoList.size())
     }
 
     @Test
-    @DisplayName("Menambah item menaikkan ukuran list")
-    fun testAddIncreasesSize() {
-        // TODO 1 (Act): todoList.add("Belajar Kotlin")
-        // TODO 2 (Assert): assertEquals(1, todoList.size())
-
-        fail("TODO: lengkapi testAddIncreasesSize()")
+    @DisplayName("Menambah item ke TodoList")
+    fun testAdd() {
+        todoList.add("Belajar Testing")
+        assertFalse(todoList.isEmpty())
+        assertEquals(1, todoList.size())
     }
 
     @Test
-    @DisplayName("Menghapus item mengembalikan true dan mengurangi ukuran")
-    fun testRemoveExistingItem() {
-        // TODO 1 (Arrange): todoList.add("Belajar Kotlin")
-        // TODO 2 (Act): val removed = todoList.remove("Belajar Kotlin")
-        // TODO 3 (Assert): assertTrue(removed) dan assertEquals(0, todoList.size())
-
-        fail("TODO: lengkapi testRemoveExistingItem()")
+    @DisplayName("Menghapus item dari TodoList")
+    fun testRemove() {
+        todoList.add("Belajar Testing")
+        val isRemoved = todoList.remove("Belajar Testing")
+        assertTrue(isRemoved)
+        assertTrue(todoList.isEmpty())
+        assertEquals(0, todoList.size())
     }
 }
