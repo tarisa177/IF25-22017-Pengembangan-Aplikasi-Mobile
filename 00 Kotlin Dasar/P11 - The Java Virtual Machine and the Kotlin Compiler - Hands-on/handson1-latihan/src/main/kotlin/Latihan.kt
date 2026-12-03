@@ -1,3 +1,4 @@
+
 // Hands-on 1: Inline Function & Reified Generics
 //
 // Konteks: JVM menerapkan TYPE ERASURE pada generics — informasi tipe generik
@@ -15,9 +16,9 @@
 
 // TODO 1: Tambahkan modifier `inline` pada fungsi ini
 // TODO 2: Ubah <T> menjadi <reified T> agar T bisa dipakai di `is` check
-fun <T> isType(value: Any): Boolean {
+inline fun <reified T> isType(value: Any): Boolean {
     // TODO 3: Ganti baris di bawah dengan: return value is T
-    TODO("Lengkapi implementasi isType()")
+    return value is T
 }
 
 fun main() {
@@ -29,4 +30,11 @@ fun main() {
     // Kenapa `fun <T> isType(value: Any): Boolean = value is T` TIDAK BISA
     // dikompilasi tanpa `inline` + `reified`? Jelaskan hubungannya dengan
     // type erasure pada JVM bytecode.
+
+    // Jawaban:
+    // Karena JVM menerapkan type erasure, informasi tipe generik T
+    // dihapus saat proses kompilasi. Akibatnya, fungsi biasa tidak bisa
+    // mengetahui tipe T secara langsung saat runtime. Dengan menggunakan
+    // inline dan reified, tipe T yang sebenarnya tetap bisa diketahui
+    // sehingga pengecekan value is T dapat dilakukan.
 }
