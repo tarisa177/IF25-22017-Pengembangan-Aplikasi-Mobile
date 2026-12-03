@@ -1,3 +1,4 @@
+
 import kotlin.reflect.full.memberProperties
 
 // Hands-on 2: Baca Nilai Property Dinamis
@@ -9,9 +10,16 @@ data class Mahasiswa(val nim: String, val nama: String, val ipk: Double)
 
 fun printFields(obj: Any) {
     // TODO 1: Ambil KClass dari obj (gunakan obj::class)
+    val kelas = obj::class
+
     // TODO 2: Iterasi memberProperties dari KClass tersebut
-    // TODO 3: Untuk setiap property, panggil property.getter.call(obj)
-    //         untuk mendapatkan nilainya, lalu cetak "namaProperty = nilai"
+    kelas.memberProperties.forEach { property ->
+
+        // TODO 3: Untuk setiap property, panggil property.getter.call(obj)
+        //         untuk mendapatkan nilainya, lalu cetak "namaProperty = nilai"
+        val nilai = property.getter.call(obj)
+        println("${property.name} = $nilai")
+    }
 
     // Kode kamu di sini...
 }

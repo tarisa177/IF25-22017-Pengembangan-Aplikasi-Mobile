@@ -1,5 +1,6 @@
 import kotlin.reflect.full.memberProperties
 import kotlin.reflect.full.findAnnotation
+import kotlin.reflect.jvm.javaField
 
 // Hands-on 3: Custom Annotation + Reflection Validator
 // Tugas: Buat annotation class @Required, lalu fungsi validate(obj) yang
@@ -13,7 +14,9 @@ import kotlin.reflect.full.findAnnotation
 //         Jangan lupa @Target(AnnotationTarget.FIELD) dan
 //         @Retention(AnnotationRetention.RUNTIME) — tanpa RUNTIME,
 //         annotation tidak akan terbaca saat reflection!
-// annotation class Required
+@Target(AnnotationTarget.PROPERTY, AnnotationTarget.FIELD)
+@Retention(AnnotationRetention.RUNTIME)
+annotation class Required
 
 data class RegistrasiForm(
     @Required val nama: String,
@@ -30,6 +33,19 @@ fun validate(obj: Any): List<String> {
     //         (atau bila menganotasi property Kotlin: findAnnotation<Required>())
     // TODO 4: Jika beranotasi @Required, ambil nilainya dengan property.getter.call(obj)
     // TODO 5: Jika nilai null ATAU (String dan blank), tambahkan property.name ke `gagal`
+
+    obj::class.memberProperties.forEach { property ->
+        val wajib = property.findAnnotation<Required>() != null ||
+                property.javaField?.getAnnotation(Required::class.java) != null
+
+        if (wajib) {
+            val nilai = property.getter.call(obj)
+
+            if (nilai == null || (nilai is String && nilai.isBlank())) {
+                gagal.add(property.name)
+            }
+        }
+    }
 
     // Kode kamu di sini...
 
