@@ -1,5 +1,3 @@
-rootProject.name = "handson-p5-navigation"
-
 pluginManagement {
     repositories {
         google()
@@ -14,5 +12,7 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
+
+rootProject.name = "handson-p5-navigation"
 
 include(":composeApp")
