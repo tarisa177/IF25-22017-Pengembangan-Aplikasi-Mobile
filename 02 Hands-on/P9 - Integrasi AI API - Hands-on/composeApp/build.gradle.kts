@@ -1,14 +1,15 @@
-import org.jetbrains.compose.desktop.application.dsl.TargetFormat
-import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
-plugins {
-    alias(libs.plugins.kotlinMultiplatform)
-    alias(libs.plugins.androidApplication)
-    alias(libs.plugins.composeMultiplatform)
-    alias(libs.plugins.composeCompiler)
-    alias(libs.plugins.kotlinSerialization)
-}
+import org.jetbrains.compose.desktop.application.dsl.TargetFormat
+        import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+        import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+        plugins {
+            alias(libs.plugins.kotlinMultiplatform)
+            alias(libs.plugins.androidApplication)
+            alias(libs.plugins.composeMultiplatform)
+            alias(libs.plugins.composeCompiler)
+            alias(libs.plugins.kotlinSerialization)
+        }
 
 kotlin {
     androidTarget {
@@ -31,6 +32,8 @@ kotlin {
 
     jvm("desktop")
 
+    applyDefaultHierarchyTemplate()
+
     sourceSets {
         val desktopMain by getting
         val iosMain by getting
@@ -40,6 +43,7 @@ kotlin {
             implementation(libs.androidx.activity.compose)
             implementation(libs.ktor.client.android)
         }
+
         commonMain.dependencies {
             implementation(compose.runtime)
             implementation(compose.foundation)
@@ -55,9 +59,11 @@ kotlin {
             implementation(libs.ktor.serialization.kotlinx.json)
             implementation(libs.kotlinx.serialization.json)
         }
+
         iosMain.dependencies {
             implementation(libs.ktor.client.darwin)
         }
+
         desktopMain.dependencies {
             implementation(compose.desktop.currentOs)
             implementation(libs.kotlinx.coroutines.core)
@@ -77,20 +83,24 @@ android {
         versionCode = 1
         versionName = "1.0"
     }
+
     sourceSets["main"].apply {
         manifest.srcFile("src/androidMain/AndroidManifest.xml")
         res.srcDirs("src/androidMain/res")
     }
+
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+
     buildTypes {
         getByName("release") {
             isMinifyEnabled = false
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -100,6 +110,7 @@ android {
 compose.desktop {
     application {
         mainClass = "com.itera.pam.p10.MainKt"
+
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = "HandsOnP10"
