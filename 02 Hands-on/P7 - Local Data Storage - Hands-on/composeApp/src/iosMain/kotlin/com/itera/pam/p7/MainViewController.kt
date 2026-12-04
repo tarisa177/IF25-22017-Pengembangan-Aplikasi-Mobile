@@ -6,6 +6,9 @@ import com.itera.pam.p7.db.AppDatabase
 import com.itera.pam.p7.db.DatabaseDriverFactory
 
 fun MainViewController() = ComposeUIViewController {
-    val database = remember { AppDatabase(DatabaseDriverFactory().createDriver()) }
+    val database = remember {
+        AppDatabase(DatabaseDriverFactory().createDriver())
+    }
+
     App(database)
 }
