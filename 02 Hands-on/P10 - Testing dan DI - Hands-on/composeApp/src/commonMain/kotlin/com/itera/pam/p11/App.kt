@@ -1,3 +1,4 @@
+
 package com.itera.pam.p11
 
 import androidx.compose.foundation.layout.Column
@@ -16,55 +17,77 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+
 import com.itera.pam.p11.latihan.Handson1Screen
 import com.itera.pam.p11.latihan.Handson2Screen
 import com.itera.pam.p11.latihan.Handson3Screen
-import com.itera.pam.p11.solusi.Handson1ScreenSolusi
-import com.itera.pam.p11.solusi.Handson2ScreenSolusi
-import com.itera.pam.p11.solusi.Handson3ScreenSolusi
 
-// Menu sederhana berbasis state (BUKAN Navigation Component — itu materi
-// Pertemuan 5) untuk berpindah antar layar instruksional hands-on ini.
-// CATATAN: berbeda dari pertemuan lain, latihan sungguhan pertemuan ini ada
-// di composeApp/src/commonTest/ (file .kt berisi @Test), bukan di layar ini —
-// layar-layar di bawah hanya menunjukkan file mana yang harus dikerjakan.
+// Menu sederhana berbasis state untuk berpindah antar layar.
+// Latihan sebenarnya terdapat di folder commonTest.
+
 private enum class Screen(val label: String) {
     Menu("Menu"),
-    Latihan1("Latihan 1 - Unit Test Counter"), Solusi1("Solusi 1"),
-    Latihan2("Latihan 2 - Fake ClockProvider"), Solusi2("Solusi 2"),
-    Latihan3("Latihan 3 - Koin DI Module"), Solusi3("Solusi 3"),
+    Latihan1("Latihan 1 - Unit Test Counter"),
+    Latihan2("Latihan 2 - Fake ClockProvider"),
+    Latihan3("Latihan 3 - Koin DI Module")
 }
 
 @Composable
 fun App() {
     MaterialTheme {
-        var screen by remember { mutableStateOf(Screen.Menu) }
+        var screen by remember {
+            mutableStateOf(Screen.Menu)
+        }
 
-        Surface(modifier = Modifier.fillMaxSize()) {
+        Surface(
+            modifier = Modifier.fillMaxSize()
+        ) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(16.dp)
                     .verticalScroll(rememberScrollState())
             ) {
+
+                // Tombol kembali ke menu
                 if (screen != Screen.Menu) {
-                    Button(onClick = { screen = Screen.Menu }) { Text("< Kembali ke Menu") }
+                    Button(
+                        onClick = {
+                            screen = Screen.Menu
+                        }
+                    ) {
+                        Text("< Kembali ke Menu")
+                    }
                 }
+
                 when (screen) {
+
                     Screen.Menu -> {
                         Text("Hands-on Pertemuan 11")
                         Text("Testing dan Dependency Injection")
-                        Screen.entries.filter { it != Screen.Menu }.forEach { s ->
-                            Button(onClick = { screen = s }) { Text(s.label) }
-                        }
+
+                        Screen.entries
+                            .filter { it != Screen.Menu }
+                            .forEach { s ->
+                                Button(
+                                    onClick = {
+                                        screen = s
+                                    }
+                                ) {
+                                    Text(s.label)
+                                }
+                            }
                     }
 
                     Screen.Latihan1 -> Handson1Screen()
-                    Screen.Solusi1 -> Handson1ScreenSolusi()
+
                     Screen.Latihan2 -> Handson2Screen()
-                    Screen.Solusi2 -> Handson2ScreenSolusi()
+
                     Screen.Latihan3 -> Handson3Screen()
-                    Screen.Solusi3 -> Handson3ScreenSolusi()
+
+                    else -> {
+                        Text("Halaman tidak ditemukan")
+                    }
                 }
             }
         }
